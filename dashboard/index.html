@@ -34,8 +34,29 @@
 .gs-t td{padding:8px;text-align:right;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
 .gs-t tfoot td{font-weight:600;border-bottom:none}
 .gs-nm{display:inline-flex;align-items:center;gap:10px}
-.gs-ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--gs-tint);color:var(--gs-teal);flex:none}
-.gs-ic svg{width:18px;height:18px}
+.gs-ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--gs-teal);color:#fff;flex:none}
+.gs-ic svg{width:21px;height:21px}
+.gs-ic-sm{width:28px;height:28px;border-radius:8px}
+.gs-ic-sm svg{width:17px;height:17px}
+.gs-pos{color:var(--color-ok)}
+.gs-chip{display:inline-block;font-size:var(--cds-font-size-caption);padding:2px 10px;border-radius:999px;background:var(--cds-chart-grid);color:var(--color-fg-muted);white-space:nowrap}
+.gs-chip.ok{background:rgba(0,142,154,.14);color:var(--gs-teal)}
+.gs-chip.bad{background:color-mix(in srgb,var(--color-bad) 14%,transparent);color:var(--color-bad)}
+.gs-subcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.gs-subcard{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);display:flex;flex-direction:column;gap:6px;min-width:0}
+.gs-subcard p{margin:0}
+.gs-subnm{font-size:var(--cds-font-size-caption);font-weight:600}
+.gs-subv{font-size:var(--cds-font-size-heading);font-weight:700;font-variant-numeric:tabular-nums;color:var(--gs-teal)}
+.gs-bar-full{width:100%}
+.gs-subsel{font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background-color:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:4px 6px;max-width:190px}
+.gs-subsel.ajustado{border-color:var(--gs-teal);outline:1px solid var(--gs-teal)}
+.gs-tag{display:block;font-size:11px;color:var(--gs-teal);margin-top:2px}
+.gs-xl td.gs-subcol{white-space:nowrap}
+.gs-aviso{color:var(--color-bad);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-sm) 0 0}
+.gs-meses{margin-top:var(--cds-gap-md)}
+.gs-meses summary{cursor:pointer;font-size:var(--cds-font-size-caption);color:var(--gs-teal)}
+.gs-meses .gs-tw{max-height:360px;overflow:auto;margin-top:var(--cds-gap-sm)}
+.gs-meses thead th{position:sticky;top:0;background:var(--color-panel)}
 .gs-bar{width:110px;height:8px;border-radius:4px;background:var(--cds-chart-grid);position:relative;overflow:hidden;display:inline-block;vertical-align:middle}
 .gs-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--gs-teal)}
 .gs-bar i.over{background:var(--color-bad)}
@@ -44,10 +65,15 @@
 .gs-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .gs-sw.o{background:var(--gs-gray)}
 .gs-sw.i{background:var(--gs-teal)}
-.gs-chart{position:relative;min-height:300px;margin-top:var(--cds-gap-sm)}
+.gs-chart{position:relative;min-height:360px;margin-top:var(--cds-gap-sm)}
+.gs-sw.om{background:#c9c8c8}
+.gs-ln{display:inline-block;width:18px;height:0;border-top:3px solid #005f67;margin-right:6px;vertical-align:3px}
+.gs-ln.o{border-top:2px dashed #6f6e6e}
 .gs-chart svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
 .gs-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;font-variant-numeric:tabular-nums}
-.gs-tip b{display:block;margin-bottom:2px}
+.gs-tip b{display:block;margin-bottom:4px}
+.gs-tip div{display:flex;justify-content:space-between;gap:16px}
+.gs-tip div span:last-child{font-weight:600}
 .gs-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0}
 .gs-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--cds-gap-md);margin:var(--cds-gap-md) 0}
 .gs-form label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
@@ -79,7 +105,7 @@
 .gs-tw-tall{max-height:70vh;overflow:auto}
 .gs-xl thead th{position:sticky;top:0;background:var(--color-panel);z-index:1}
 .gs-xl td.gs-wrap{white-space:normal;text-align:left;min-width:160px}
-.gs-xl th:nth-child(-n+5){text-align:left}
+.gs-xl th:nth-child(-n+6){text-align:left}
 .gs-xl td{text-align:left}
 .gs-xl td:last-child{text-align:right}
 .gs-xl th:last-child{text-align:right}
@@ -132,14 +158,38 @@
     <div class="gs-card" id="curva-eq">
       <div class="gs-head">
         <h2>Orçado x incorrido mês a mês</h2>
-        <div class="gs-seg" data-modo-de="eq" role="group" aria-label="Tipo de curva">
-          <button type="button" data-modo="acum" aria-pressed="true">Acumulado</button>
-          <button type="button" data-modo="mes" aria-pressed="false">Mensal</button>
-        </div>
       </div>
-      <div class="gs-leg"><span><i class="gs-sw o"></i>Orçado (P&amp;C + contratos novos)</span><span><i class="gs-sw i"></i>Incorrido</span></div>
+      <div class="gs-leg"><span><i class="gs-sw om"></i>Orçado no mês</span><span><i class="gs-sw i"></i>Incorrido no mês</span><span><i class="gs-ln o"></i>Orçado acumulado</span><span><i class="gs-ln"></i>Incorrido acumulado</span></div>
       <div class="gs-chart" data-draw="eq-curva" data-source="curva_eq"></div>
-      <p class="gs-note">Nos meses já fechados, o orçado mês a mês do P&amp;C já traz o realizado, por isso as duas curvas andam juntas até o último mês de incorrido.</p>
+      <details class="gs-meses" id="meses-eq">
+        <summary>Ver valores mês a mês</summary>
+        <div class="gs-tw">
+          <table class="gs-t" data-source="curva_eq" data-row-key="mes">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="orcado_mes">Orçado no mês</th><th data-field="incorrido_mes">Incorrido no mês</th><th data-field="orcado_acum">Orçado acumulado</th><th data-field="incorrido_acum">Incorrido acumulado</th><th>Desvio acumulado</th></tr></thead>
+            <tbody data-draw="eq-meses"></tbody>
+          </table>
+        </div>
+        <p class="gs-note">R$ milhões. Desvio acumulado = incorrido acumulado menos orçado acumulado (em vermelho quando o incorrido passa do orçado).</p>
+      </details>
+      <p class="gs-note">Barras: valores de cada mês (escala da esquerda). Linhas: acumulados (escala da direita). Nos meses já fechados, o orçado do P&amp;C já traz o realizado, por isso as curvas andam juntas até o último mês de incorrido.</p>
+    </div>
+    <div class="gs-card" id="bid-eq">
+      <h2>Orçado atual x BID (orçamento inicial)</h2>
+      <p class="gs-note">Comparação com o BID de <span data-draw="bid-lotes">—</span>, valores com Difal. Saldo vs BID = BID menos orçado atual: positivo indica que ainda há folga em relação ao BID.</p>
+      <div class="gs-kpis" style="margin-top:var(--cds-gap-md)">
+        <div class="gs-kpi" id="bid-k-bid-c"><p class="gs-kl">BID</p><p class="gs-kv" data-draw="bid-k-bid">—</p></div>
+        <div class="gs-kpi" id="bid-k-orcado-c"><p class="gs-kl">Orçado atual</p><p class="gs-kv" data-draw="bid-k-orcado">—</p></div>
+        <div class="gs-kpi inc" id="bid-k-saldo-c"><p class="gs-kl">Saldo vs BID</p><p class="gs-kv" data-draw="bid-k-saldo">—</p></div>
+        <div class="gs-kpi" id="bid-k-pct-c"><p class="gs-kl">BID já incorrido</p><p class="gs-kv" data-draw="bid-k-pct">—</p></div>
+      </div>
+      <div class="gs-tw" style="margin-top:var(--cds-gap-md)">
+        <table class="gs-t" data-source="bid_eq" data-row-key="linha">
+          <thead><tr><th data-field="linha">Linha</th><th data-field="bid">BID</th><th data-field="orcado">Orçado atual</th><th data-field="saldo_bid">Saldo vs BID</th><th data-field="incorrido">Incorrido</th><th data-field="pct_bid">% do BID incorrido</th><th>Situação</th></tr></thead>
+          <tbody data-draw="bid-linhas"></tbody>
+          <tfoot data-draw="bid-total"></tfoot>
+        </table>
+      </div>
+      <p class="gs-note">R$ milhões. No BID, Serviços soma Projeto Básico e Executivo e Estudos Elétricos, e Reator e transformador corresponde à linha Reator.</p>
     </div>
   </section>
 
@@ -165,13 +215,19 @@
     <div class="gs-card" id="curva-ep">
       <div class="gs-head">
         <h2>Orçado x incorrido mês a mês</h2>
-        <div class="gs-seg" data-modo-de="ep" role="group" aria-label="Tipo de curva">
-          <button type="button" data-modo="acum" aria-pressed="true">Acumulado</button>
-          <button type="button" data-modo="mes" aria-pressed="false">Mensal</button>
-        </div>
       </div>
-      <div class="gs-leg"><span><i class="gs-sw o"></i>Orçado (P&amp;C + contratos novos)</span><span><i class="gs-sw i"></i>Incorrido</span></div>
+      <div class="gs-leg"><span><i class="gs-sw om"></i>Orçado no mês</span><span><i class="gs-sw i"></i>Incorrido no mês</span><span><i class="gs-ln o"></i>Orçado acumulado</span><span><i class="gs-ln"></i>Incorrido acumulado</span></div>
       <div class="gs-chart" data-draw="ep-curva" data-source="curva_ep"></div>
+      <details class="gs-meses" id="meses-ep">
+        <summary>Ver valores mês a mês</summary>
+        <div class="gs-tw">
+          <table class="gs-t" data-source="curva_ep" data-row-key="mes">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="orcado_mes">Orçado no mês</th><th data-field="incorrido_mes">Incorrido no mês</th><th data-field="orcado_acum">Orçado acumulado</th><th data-field="incorrido_acum">Incorrido acumulado</th><th>Desvio acumulado</th></tr></thead>
+            <tbody data-draw="ep-meses"></tbody>
+          </table>
+        </div>
+        <p class="gs-note">R$ milhões. Desvio acumulado = incorrido acumulado menos orçado acumulado (em vermelho quando o incorrido passa do orçado).</p>
+      </details>
     </div>
   </section>
 
@@ -210,6 +266,9 @@
           <option value="">Todas</option>
           <option>Equipamentos AT</option><option>SPCS e Telecom</option><option>Materiais</option><option>Reator e transformador</option><option>Compensador síncrono</option><option>Serviços</option><option>Engenharia do proprietário</option>
         </select></label>
+        <label>Sublinha (Equipamentos AT)<select name="b_sublinha" class="dash-select">
+          <option value="">Todas</option><option>Disjuntor</option><option>Chave seccionadora</option><option>Transformador (TC/TP)</option><option>Para-raios</option><option>Reator de neutro / bobinas</option><option>ICMS Difal</option><option>Impostos retidos</option><option>Outros / a classificar</option>
+        </select></label>
         <label>Valor (R$)<input type="search" name="b_valor" placeholder="10.861,25"></label>
         <label>Período: de<input type="date" name="b_de" min="2024-01-01" max="2030-12-31"></label>
         <label>até<input type="date" name="b_ate" min="2024-01-01" max="2030-12-31"></label>
@@ -222,15 +281,21 @@
       <div class="gs-bkpi inc" id="busca-k-total"><p class="gs-kl">Total pago</p><p class="gs-bkv" data-draw="busca-total">—</p></div>
       <div class="gs-bkpi" id="busca-k-periodo"><p class="gs-kl">Período</p><p class="gs-bkv gs-bkv-sm" data-draw="busca-periodo">—</p></div>
     </div>
+    <div class="gs-card" id="busca-sublinhas-card">
+      <h2>Equipamentos AT por sublinha</h2>
+      <div class="gs-subcards" data-draw="busca-sublinhas"></div>
+    </div>
     <div class="gs-card" id="busca-lista">
       <h2>Lista de pagamentos</h2>
       <div class="gs-tw gs-tw-tall">
         <table class="gs-t gs-xl" data-source="pagamentos_busca" data-row-key="id">
-          <thead><tr><th data-field="empresa">Empresa</th><th data-field="gerencial">Gerencial</th><th data-field="documento">Nº docto</th><th data-field="fornecedor">Fornecedor</th><th data-field="historico">Histórico</th><th data-field="data">Data pagto</th><th data-field="valor">Valor pago (R$)</th></tr></thead>
+          <thead><tr><th data-field="empresa">Empresa</th><th data-field="gerencial">Gerencial</th><th data-field="sublinha">Sublinha</th><th data-field="documento">Nº docto</th><th data-field="fornecedor">Fornecedor</th><th data-field="historico">Histórico</th><th data-field="data">Data pagto</th><th data-field="valor">Valor pago (R$)</th></tr></thead>
           <tbody data-draw="busca-linhas"></tbody>
           <tfoot data-draw="busca-rodape"></tfoot>
         </table>
       </div>
+      <p class="gs-aviso" data-draw="busca-aviso" hidden></p>
+      <p class="gs-note">Em Equipamentos AT, a sublinha é sugerida pelo histórico, fornecedor e contrato do pagamento. Para realocar, troque a sublinha na lista: a mudança fica salva no painel (só quem pode editar) e aparece marcada como "realocado".</p>
       <p class="gs-note">Pagamentos da movimentação financeira das planilhas do P&amp;C até 30/10/2026, nas linhas do painel. Em engenharia do proprietário aparecem todos os pagamentos dessa classificação, inclusive Viabiliza, Fluxo e viagens.</p>
     </div>
   </section>
@@ -244,519 +309,11 @@
       <li>Compensador síncrono existe só na GS II e aparece como linha própria.</li>
       <li>Incorrido de equipamentos e serviços: pagamentos da aba de movimentação financeira, somados por mês de pagamento. Incorrido de engenharia do proprietário: meses já realizados da aba CAPEX de cada linha, porque a movimentação não separa por fornecedor.</li>
       <li>Saldo a pagar = orçado total (com contratos novos) menos incorrido.</li>
+      <li>BID: planilha BID - Capex SE (Lote 4 = GS I, Lote 6 = GS II, Lote 14 = GS III), valores com Difal.</li>
     </ul>
   </details>
 </div>
 
-<script>
-window.GS = (function () {
-  const EQ = 'Equipamentos e serviços', EP = 'Engenharia do proprietário';
-  const LINHAS = {
-    [EQ]: ['Equipamentos AT', 'SPCS e Telecom', 'Materiais', 'Reator e transformador', 'Compensador síncrono', 'Serviços'],
-    [EP]: ['Lmeng - GD', 'Lmeng - SE', 'Fauke', 'TAF Equipamento', 'TAF Equip (dez/2026)', 'Comissionamento']
-  };
-  const grupoDe = (linha) => (LINHAS[EP].includes(linha) ? EP : EQ);
-  const P = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
-  const ICONES = {
-    'Equipamentos AT': '<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>',
-    'SPCS e Telecom': '<circle cx="12" cy="12" r="1.5"/><path d="M12 13.5V21M8.5 8.5a5 5 0 0 1 7 0M5.6 5.6a9 9 0 0 1 12.8 0"/>',
-    'Materiais': '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
-    'Reator e transformador': '<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
-    'Compensador síncrono': '<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/><circle cx="12" cy="12" r="2"/>',
-    'Serviços': '<path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/>',
-    'Lmeng - GD': '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
-    'Lmeng - SE': '<path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5v2M13 3v5h5"/><circle cx="16" cy="16" r="3"/><path d="M18.2 18.2L21 21"/>',
-    'Fauke': '<path d="M4 15a8 8 0 0 1 16 0M2 15h20v2H2zM12 7v4M9 8l1 3M15 8l-1 3"/>',
-    'TAF Equipamento': '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/>',
-    'TAF Equip (dez/2026)': '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M9 16l2 2 4-4"/>',
-    'Comissionamento': '<path d="M12 3v9M6.4 6.4a8 8 0 1 0 11.2 0"/>'
-  };
-  function icone(linha) {
-    const s = document.createElement('span'); s.className = 'gs-ic'; s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = `<svg viewBox="0 0 24 24" ${P}>${ICONES[linha] || '<circle cx="12" cy="12" r="4"/>'}</svg>`;
-    return s;
-  }
-  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-  const num = (v) => { const n = typeof v === 'number' ? v : parseFloat(String(v ?? '').replace(',', '.')); return Number.isFinite(n) ? n : 0; };
-  const r2 = (v) => Math.round(v * 100) / 100;
-  const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
-  const mi1 = (v) => `R$ ${nf1.format(v / 1e6)} mi`;
-  const mi2 = (v) => nf2.format(v / 1e6);
-  const reais = (v) => `R$ ${nf2.format(v)}`;
-  const pct = (p) => `${nf1.format(p)}%`;
-  const mesCurto = (m) => (m && m.length >= 7) ? `${MESES[+m.slice(5, 7) - 1]}/${m.slice(2, 4)}` : '—';
-  const mesLongo = (m) => (m && m.length >= 7) ? `${MESES[+m.slice(5, 7) - 1]}/${m.slice(0, 4)}` : '—';
-  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D').replace(/,/g, '%2C');
-  const marcosDe = (c) => { let m = c.marcos; if (typeof m === 'string') { try { m = JSON.parse(m); } catch (e) { m = []; } } return Array.isArray(m) ? m : []; };
-  const grupoContrato = (c) => c.grupo || grupoDe(c.linha);
-  function mark(tag, src, field, where, text) {
-    const s = document.createElement(tag);
-    s.dataset.source = src; s.dataset.field = field;
-    if (where === 0) s.dataset.row = '0'; else if (where) s.dataset.where = where;
-    s.textContent = text; return s;
-  }
-  function linhas(grupo, emp, orcado_total, incorrido, contratos) {
-    const ok = (r) => r.grupo === grupo && (!emp || r.empresa === emp);
-    const acc = {};
-    const get = (l) => (acc[l] = acc[l] || { linha: l, orcado_pc: 0, contratos: 0, incorrido: 0 });
-    orcado_total.filter(ok).forEach((r) => { get(r.linha).orcado_pc += num(r.valor); });
-    incorrido.filter(ok).forEach((r) => { get(r.linha).incorrido += num(r.valor); });
-    (contratos || []).filter((c) => grupoContrato(c) === grupo && (!emp || c.empresa === emp)).forEach((c) => { get(c.linha).contratos += num(c.valor); });
-    return LINHAS[grupo].filter((l) => acc[l]).map((l) => {
-      const a = acc[l]; const orcado = a.orcado_pc + a.contratos;
-      return { linha: l, orcado_pc: r2(a.orcado_pc), contratos: r2(a.contratos), orcado: r2(orcado), incorrido: r2(a.incorrido), saldo: r2(orcado - a.incorrido), pct: orcado ? Math.round(a.incorrido / orcado * 1000) / 10 : 0 };
-    });
-  }
-  function totais(linhasRows, incorrido, grupo) {
-    const t = { orcado_pc: 0, contratos: 0, orcado: 0, incorrido: 0, saldo: 0 };
-    (linhasRows || []).forEach((r) => { Object.keys(t).forEach((k) => { t[k] += num(r[k]); }); });
-    Object.keys(t).forEach((k) => { t[k] = r2(t[k]); });
-    t.pct = t.orcado ? Math.round(t.incorrido / t.orcado * 1000) / 10 : 0;
-    t.ultimo_mes = (incorrido || []).filter((r) => r.grupo === grupo).reduce((m, r) => (r.mes > m ? r.mes : m), '');
-    return [t];
-  }
-  function curva(grupo, emp, orcado_mensal, incorrido, contratos) {
-    const ok = (r) => r.grupo === grupo && (!emp || r.empresa === emp);
-    const o = {}, i = {};
-    orcado_mensal.filter(ok).forEach((r) => { o[r.mes] = (o[r.mes] || 0) + num(r.valor); });
-    (contratos || []).filter((c) => grupoContrato(c) === grupo && (!emp || c.empresa === emp)).forEach((c) => marcosDe(c).forEach((m) => { if (m && m.mes) o[m.mes] = (o[m.mes] || 0) + num(m.valor); }));
-    incorrido.filter(ok).forEach((r) => { i[r.mes] = (i[r.mes] || 0) + num(r.valor); });
-    const ultimo = incorrido.filter((r) => r.grupo === grupo).reduce((m, r) => (r.mes > m ? r.mes : m), '');
-    const meses = Array.from(new Set([...Object.keys(o), ...Object.keys(i)])).sort();
-    let ao = 0, ai = 0;
-    return meses.map((mes) => {
-      ao += o[mes] || 0; const inc = mes <= ultimo;
-      if (inc) ai += i[mes] || 0;
-      return { mes, orcado_mes: r2(o[mes] || 0), incorrido_mes: inc ? r2(i[mes] || 0) : null, orcado_acum: r2(ao), incorrido_acum: inc ? r2(ai) : null };
-    });
-  }
-  return { EQ, EP, LINHAS, grupoDe, icone, num, r2, mi1, mi2, reais, pct, nf0, mesCurto, mesLongo, enc, marcosDe, grupoContrato, mark, linhas, totais, curva };
-})();
-</script>
-
-<script>
-dash.calc('linhas_eq', {
-  inputs: ['orcado_total', 'incorrido', 'contratos'],
-  title: 'Equipamentos e serviços por linha',
-  description: 'Orçado do P&C mais contratos novos, incorrido e saldo a pagar de cada linha de equipamentos e serviços, para a empresa escolhida (ou as três somadas).',
-  fn: (orcado_total, incorrido, contratos) => window.GS.linhas('Equipamentos e serviços', dash.params().empresa || '', orcado_total, incorrido, contratos)
-});
-dash.calc('linhas_ep', {
-  inputs: ['orcado_total', 'incorrido', 'contratos'],
-  title: 'Engenharia do proprietário por linha',
-  description: 'Orçado do P&C mais contratos novos, incorrido e saldo a pagar de cada linha de engenharia do proprietário, para a empresa escolhida (ou as três somadas).',
-  fn: (orcado_total, incorrido, contratos) => window.GS.linhas('Engenharia do proprietário', dash.params().empresa || '', orcado_total, incorrido, contratos)
-});
-dash.calc('kpis_eq', {
-  inputs: ['linhas_eq', 'incorrido'],
-  title: 'Totais de equipamentos e serviços',
-  description: 'Soma das linhas: orçado total, contratos novos, incorrido, saldo a pagar, % incorrido e último mês com incorrido.',
-  fn: (linhas_eq, incorrido) => window.GS.totais(linhas_eq, incorrido, 'Equipamentos e serviços')
-});
-dash.calc('kpis_ep', {
-  inputs: ['linhas_ep', 'incorrido'],
-  title: 'Totais de engenharia do proprietário',
-  description: 'Soma das linhas: orçado total, contratos novos, incorrido, saldo a pagar, % incorrido e último mês com incorrido.',
-  fn: (linhas_ep, incorrido) => window.GS.totais(linhas_ep, incorrido, 'Engenharia do proprietário')
-});
-dash.calc('curva_eq', {
-  inputs: ['orcado_mensal', 'incorrido', 'contratos'],
-  title: 'Curva mensal de equipamentos e serviços',
-  description: 'Orçado mês a mês do P&C mais os marcos dos contratos novos, e incorrido por mês, com os acumulados.',
-  fn: (orcado_mensal, incorrido, contratos) => window.GS.curva('Equipamentos e serviços', dash.params().empresa || '', orcado_mensal, incorrido, contratos)
-});
-dash.calc('curva_ep', {
-  inputs: ['orcado_mensal', 'incorrido', 'contratos'],
-  title: 'Curva mensal de engenharia do proprietário',
-  description: 'Orçado mês a mês do P&C mais os marcos dos contratos novos, e incorrido por mês, com os acumulados.',
-  fn: (orcado_mensal, incorrido, contratos) => window.GS.curva('Engenharia do proprietário', dash.params().empresa || '', orcado_mensal, incorrido, contratos)
-});
-</script>
-
-<script>
-(function () {
-  const G = window.GS;
-  const empresa = () => (dash.params().empresa || '');
-  const modo = { eq: 'acum', ep: 'acum' };
-
-  function abrir(id, link) {
-    const alvo = document.getElementById(id) ? id : 'equipamentos';
-    document.querySelectorAll('[data-gs-page]').forEach((s) => { s.hidden = s.id !== alvo; });
-    document.querySelectorAll('.gs-tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === alvo)));
-    if (link) dash.setLink(alvo);
-  }
-  document.querySelectorAll('.gs-tabs button').forEach((b) => b.addEventListener('click', () => abrir(b.dataset.tab, true)));
-  const h = (location.hash || '').replace('#', '');
-  if (h && document.querySelector(`[data-gs-page]#${CSS.escape(h)}`)) abrir(h, false);
-  let antes = null;
-  window.addEventListener('beforeprint', () => { if (!antes) antes = Array.from(document.querySelectorAll('[data-gs-page]')).map((s) => s.hidden); document.querySelectorAll('[data-gs-page]').forEach((s) => { s.hidden = false; }); });
-  window.addEventListener('afterprint', () => { if (antes) document.querySelectorAll('[data-gs-page]').forEach((s, i) => { s.hidden = antes[i]; }); antes = null; });
-
-  document.querySelectorAll('#filtro-empresa button').forEach((b) => b.addEventListener('click', () => dash.setParams({ empresa: b.dataset.emp })));
-  document.querySelectorAll('[data-modo-de]').forEach((grp) => grp.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-    const p = grp.dataset.modoDe; modo[p] = b.dataset.modo;
-    grp.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    dash.draw(`${p}-curva`);
-  })));
-  document.querySelectorAll('#form-contrato').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));
-  dash.onData(() => {
-    const emp = empresa();
-    document.querySelectorAll('#filtro-empresa button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.emp === emp)));
-  });
-
-  function secao(p, grupoNome) {
-    const kpiId = `kpis_${p}`, linId = `linhas_${p}`, curId = `curva_${p}`;
-    const kpi = () => dash.data(kpiId);
-    const kdraw = (name, field, fmt) => dash.draw(`${p}-${name}`, (el) => {
-      const d = kpi(); el.classList.toggle('dash-skeleton', d.status === 'loading');
-      if (d.status !== 'ok' || !d.data || !d.data[0]) { el.textContent = d.status === 'error' ? 'Erro ao carregar' : '—'; return; }
-      const v = d.data[0][field]; const s = G.mark('span', kpiId, field, 0, fmt(v));
-      if (field === 'saldo' && v < 0) s.className = 'gs-neg';
-      el.replaceChildren(s);
-    });
-    kdraw('k-orcado', 'orcado', G.mi1); kdraw('k-contratos', 'contratos', G.mi1); kdraw('k-incorrido', 'incorrido', G.mi1);
-    kdraw('k-saldo', 'saldo', G.mi1); kdraw('k-pct', 'pct', G.pct); kdraw('k-mes', 'ultimo_mes', G.mesLongo);
-    kdraw('lead-pct', 'pct', G.pct); kdraw('lead-saldo', 'saldo', G.mi1); kdraw('lead-mes', 'ultimo_mes', G.mesLongo);
-    dash.draw(`${p}-lead-escopo`, (el) => { const emp = empresa(); el.textContent = emp ? `A ${emp}` : 'O consolidado das três empresas'; });
-    dash.draw(`${p}-lead-linha`, (el) => {
-      const d = dash.data(linId); el.classList.toggle('dash-skeleton', d.status === 'loading');
-      if (d.status !== 'ok' || !d.data || !d.data.length) { el.textContent = '—'; return; }
-      const top = d.data.reduce((a, b) => (b.saldo > a.saldo ? b : a));
-      el.replaceChildren(G.mark('span', linId, 'linha', `linha=${G.enc(top.linha)}`, top.linha));
-    });
-    dash.draw(`${p}-linhas`, (el) => {
-      const d = dash.data(linId);
-      if (d.status !== 'ok' || !d.data) {
-        const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7;
-        td.textContent = d.status === 'error' ? 'Não foi possível carregar as linhas do orçamento.' : 'Carregando…';
-        tr.append(td); el.replaceChildren(tr); return;
-      }
-      if (!d.data.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.textContent = 'Sem linhas para esta empresa.'; tr.append(td); el.replaceChildren(tr); return; }
-      el.replaceChildren(...d.data.map((r) => {
-        const tr = document.createElement('tr'); tr.dataset.key = G.enc(r.linha);
-        const tn = document.createElement('td'); const nm = document.createElement('span'); nm.className = 'gs-nm';
-        const tx = document.createElement('span'); tx.textContent = r.linha; nm.append(G.icone(r.linha), tx); tn.append(nm); tr.append(tn);
-        [G.mi2(r.orcado), r.contratos ? G.mi2(r.contratos) : '—', G.mi2(r.incorrido), G.mi2(r.saldo), G.pct(r.pct)].forEach((c, i) => {
-          const td = document.createElement('td'); td.textContent = c; if ((i === 3 && r.saldo < 0) || (i === 4 && r.pct > 100)) td.className = 'gs-neg'; tr.append(td);
-        });
-        const td = document.createElement('td'); const bar = document.createElement('span'); bar.className = 'gs-bar';
-        const fill = document.createElement('i'); fill.style.width = `${Math.min(100, Math.max(0, r.pct))}%`; if (r.pct > 100) fill.className = 'over';
-        bar.append(fill); td.append(bar); tr.append(td);
-        return tr;
-      }));
-    });
-    dash.draw(`${p}-total`, (el) => {
-      const d = kpi();
-      if (d.status !== 'ok' || !d.data || !d.data[0]) { el.replaceChildren(); return; }
-      const t = d.data[0]; const tr = document.createElement('tr');
-      const td0 = document.createElement('td'); td0.textContent = 'Total'; tr.append(td0);
-      [['orcado', `${G.mi2(t.orcado)} mi`], ['contratos', t.contratos ? `${G.mi2(t.contratos)} mi` : '—'], ['incorrido', `${G.mi2(t.incorrido)} mi`], ['saldo', `${G.mi2(t.saldo)} mi`], ['pct', G.pct(t.pct)]].forEach(([f, txt]) => {
-        const td = document.createElement('td'); td.append(G.mark('span', kpiId, f, 0, txt)); tr.append(td);
-      });
-      tr.append(document.createElement('td'));
-      el.replaceChildren(tr);
-    });
-    dash.draw(`${p}-curva`, (el) => {
-      const d = dash.data(curId);
-      el.classList.toggle('dash-skeleton', d.status === 'loading');
-      if (d.status !== 'ok' || !d.data || !d.data.length) { el.textContent = d.status === 'error' ? 'Não foi possível montar a curva.' : '—'; return; }
-      el.replaceChildren();
-      const m = modo[p];
-      const ko = m === 'acum' ? 'orcado_acum' : 'orcado_mes';
-      const ki = m === 'acum' ? 'incorrido_acum' : 'incorrido_mes';
-      const rows = d.data;
-      const W = Math.max(280, el.clientWidth), H = 300, mt = 22, mb = 26, mr = 8;
-      const ymax = d3.max(rows, (r) => Math.max(r[ko] || 0, r[ki] || 0)) || 1;
-      const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - mb, mt]);
-      const div = ymax >= 5e6 ? 1e6 : 1e3; const un = div === 1e6 ? 'R$ mi' : 'R$ mil';
-      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
-        .attr('aria-label', `${grupoNome}: ${m === 'acum' ? 'curva acumulada' : 'valores mensais'} de orçado e incorrido, em ${un}`);
-      const gy = svg.append('g'); const ticks = y.ticks(5);
-      ticks.forEach((t) => gy.append('text').attr('y', y(t)).attr('dy', '0.32em').text(G.nf0.format(t / div)));
-      let ml = 0; gy.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength()); });
-      ml = Math.max(Math.ceil(ml) + 10, 40);
-      gy.selectAll('text').attr('x', ml - 8).attr('text-anchor', 'end');
-      gy.append('text').attr('x', 0).attr('y', 8).attr('text-anchor', 'start').text(un);
-      ticks.forEach((t) => svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', t === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)'));
-      const x = d3.scaleBand().domain(rows.map((r) => r.mes)).range([ml, W - mr]).paddingInner(m === 'mes' ? 0.2 : 0);
-      const cx = (k) => x(k) + x.bandwidth() / 2;
-      const step = Math.max(1, Math.ceil(rows.length / Math.max(2, Math.floor((W - ml) / 46))));
-      rows.forEach((r, idx) => {
-        const jan = r.mes.endsWith('-01');
-        if ((step <= 3 && (jan || r.mes.endsWith('-07'))) || (step > 3 && jan)) {
-          svg.append('text').attr('x', cx(r.mes)).attr('y', H - 8).attr('text-anchor', idx < 2 ? 'start' : 'middle').text(jan ? r.mes.slice(0, 4) : G.mesCurto(r.mes));
-        }
-      });
-      const ultimo = rows.filter((r) => r.incorrido_acum != null).map((r) => r.mes).pop();
-      if (ultimo) {
-        const ux = x(ultimo) + x.bandwidth();
-        svg.append('line').attr('x1', ux).attr('x2', ux).attr('y1', mt - 6).attr('y2', H - mb).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
-        const lab = svg.append('text').attr('x', ux + 4).attr('y', mt - 10).text(`Incorrido até ${G.mesCurto(ultimo)}`);
-        if (ux + 4 + lab.node().getComputedTextLength() > W - mr) lab.attr('x', ux - 4).attr('text-anchor', 'end');
-      }
-      const cor = ['#6f6e6e', '#008e9a'];
-      if (m === 'acum') {
-        [[ko, 0], [ki, 1]].forEach(([k, c]) => {
-          const line = d3.line().defined((r) => r[k] != null).x((r) => cx(r.mes)).y((r) => y(r[k]));
-          svg.append('path').datum(rows).attr('fill', 'none').style('stroke', cor[c]).attr('stroke-width', 2.2).attr('d', line);
-        });
-      } else {
-        const bw = x.bandwidth() / 2;
-        rows.forEach((r) => [[ko, 0], [ki, 1]].forEach(([k, c]) => {
-          if (r[k] == null || r[k] <= 0) return;
-          svg.append('rect').attr('x', x(r.mes) + c * bw).attr('width', Math.max(1, bw)).attr('y', y(r[k])).attr('height', y(0) - y(r[k])).style('fill', cor[c]);
-        }));
-      }
-      const guide = svg.append('line').attr('y1', mt).attr('y2', H - mb).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
-      const tip = document.createElement('div'); tip.className = 'gs-tip'; tip.hidden = true; el.append(tip);
-      const move = (ev) => {
-        const [px] = d3.pointer(ev, svg.node());
-        const i = Math.max(0, Math.min(rows.length - 1, Math.floor((px - ml) / ((W - mr - ml) / rows.length))));
-        const r = rows[i]; guide.attr('x1', cx(r.mes)).attr('x2', cx(r.mes)).style('opacity', 1);
-        const b = document.createElement('b'); b.textContent = G.mesLongo(r.mes);
-        const l1 = document.createElement('div'); l1.textContent = `Orçado: ${G.mi2(r[ko])} mi`;
-        const l2 = document.createElement('div'); l2.textContent = `Incorrido: ${r[ki] == null ? '—' : `${G.mi2(r[ki])} mi`}`;
-        tip.replaceChildren(b, l1, l2); tip.hidden = false;
-        const tw = tip.offsetWidth; let left = cx(r.mes) + 12; if (left + tw > W) left = cx(r.mes) - tw - 12;
-        tip.style.left = `${Math.max(0, left)}px`; tip.style.top = `${mt}px`;
-      };
-      svg.append('rect').attr('x', ml).attr('y', mt).attr('width', W - mr - ml).attr('height', H - mb - mt).attr('fill', 'transparent')
-        .on('pointermove', move).on('pointerdown', move)
-        .on('pointerleave', () => { tip.hidden = true; guide.style('opacity', 0); });
-    });
-  }
-  secao('eq', 'Equipamentos e serviços');
-  secao('ep', 'Engenharia do proprietário');
-
-  dash.draw('marcos', {
-    mount(el) {
-      const rowsBox = document.createElement('div');
-      const addRow = () => {
-        const row = document.createElement('div'); row.className = 'gs-mrow';
-        const a = document.createElement('input'); a.type = 'text'; a.placeholder = 'Assinatura, entrega, comissionamento…'; a.setAttribute('aria-label', 'Descrição do marco');
-        const b = document.createElement('input'); b.type = 'month'; b.setAttribute('aria-label', 'Mês previsto');
-        const c = document.createElement('input'); c.type = 'number'; c.step = '0.01'; c.min = '0'; c.placeholder = 'Valor (R$)'; c.setAttribute('aria-label', 'Valor do marco em R$');
-        const x = document.createElement('button'); x.type = 'button'; x.className = 'gs-btn'; x.textContent = 'Remover';
-        x.addEventListener('click', () => { row.remove(); if (!rowsBox.children.length) addRow(); });
-        row.append(a, b, c, x); rowsBox.append(row);
-      };
-      addRow();
-      const acts = document.createElement('div'); acts.className = 'gs-acts';
-      const add = document.createElement('button'); add.type = 'button'; add.className = 'gs-btn'; add.textContent = 'Adicionar marco';
-      add.addEventListener('click', addRow);
-      const save = document.createElement('button'); save.type = 'button'; save.className = 'gs-btn gs-btn-p'; save.textContent = 'Salvar contrato';
-      const msg = document.createElement('p'); msg.className = 'gs-msg'; msg.setAttribute('role', 'status');
-      const say = (t, cls) => { msg.textContent = t; msg.className = `gs-msg ${cls || ''}`; };
-      save.addEventListener('click', async () => {
-        const f = document.querySelector('#form-contrato'); if (!f) return;
-        const fornecedor = f.elements.fornecedor.value.trim();
-        const valor = Math.round(parseFloat(f.elements.valor.value) * 100) / 100;
-        const marcos = Array.from(rowsBox.querySelectorAll('.gs-mrow')).map((r) => {
-          const i = r.querySelectorAll('input');
-          return { descricao: i[0].value.trim(), mes: i[1].value, valor: Math.round(parseFloat(i[2].value) * 100) / 100 };
-        }).filter((m) => m.mes || m.valor || m.descricao);
-        if (!fornecedor) return say('Informe o fornecedor ou objeto do contrato.', 'err');
-        if (!(valor > 0)) return say('Informe o valor total do contrato.', 'err');
-        if (!marcos.length) return say('Inclua pelo menos um marco de pagamento.', 'err');
-        if (marcos.some((m) => !/^\d{4}-\d{2}$/.test(m.mes) || !(m.valor > 0))) return say('Cada marco precisa de mês previsto e valor.', 'err');
-        const soma = Math.round(marcos.reduce((s, m) => s + m.valor, 0) * 100) / 100;
-        if (Math.abs(soma - valor) > 1) return say(`A soma dos marcos (${G.reais(soma)}) precisa bater com o valor total (${G.reais(valor)}).`, 'err');
-        save.disabled = true; say('Salvando…');
-        try {
-          const db = await claude.use('db'); if (!db) throw new Error('sem db');
-          const linha = f.elements.linha.value;
-          await db.collection('data/contratos').add({ fornecedor, empresa: f.elements.empresa.value, grupo: G.grupoDe(linha), linha, valor, marcos, criado_em: new Date().toISOString() });
-          f.elements.fornecedor.value = ''; f.elements.valor.value = '';
-          rowsBox.replaceChildren(); addRow();
-          say('Contrato salvo. O orçado total já inclui o valor.', 'ok');
-        } catch (e) {
-          say('O contrato não foi salvo. Só quem pode editar o painel cadastra contratos.', 'err');
-        } finally { save.disabled = false; }
-      });
-      acts.append(add, save, msg);
-      el.replaceChildren(rowsBox, acts);
-      return {};
-    },
-    update() {}
-  });
-
-  dash.draw('contratos-lista', (el) => {
-    const d = dash.data('contratos'); const emp = empresa();
-    const one = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.textContent = t; td.style.color = 'var(--color-fg-muted)'; tr.append(td); return tr; };
-    if (d.status === 'loading') { el.replaceChildren(one('Carregando…')); return; }
-    if (d.status !== 'ok') { el.replaceChildren(one('Não foi possível carregar os contratos.')); return; }
-    const rows = (d.data || []).filter((c) => !emp || c.empresa === emp);
-    if (!rows.length) { el.replaceChildren(one(emp ? `Nenhum contrato novo da ${emp}. Preencha o formulário acima para incluir o primeiro.` : 'Nenhum contrato novo cadastrado. Preencha o formulário acima para incluir o primeiro.')); return; }
-    el.replaceChildren(...rows.map((c) => {
-      const tr = document.createElement('tr'); tr.dataset.key = G.enc(c.id);
-      const t0 = document.createElement('td'); t0.textContent = c.fornecedor == null ? '' : String(c.fornecedor); tr.append(t0);
-      const t1 = document.createElement('td'); t1.textContent = c.empresa == null ? '' : String(c.empresa); tr.append(t1);
-      const t2 = document.createElement('td'); const nm = document.createElement('span'); nm.className = 'gs-nm'; const tx = document.createElement('span'); tx.textContent = c.linha == null ? '' : String(c.linha); nm.append(G.icone(c.linha), tx); t2.append(nm); t2.style.textAlign = 'left'; tr.append(t2);
-      const t3 = document.createElement('td'); t3.textContent = G.mi2(G.num(c.valor)); tr.append(t3);
-      const tm = document.createElement('td'); tm.style.whiteSpace = 'normal'; tm.style.textAlign = 'left';
-      tm.textContent = G.marcosDe(c).map((m) => `${G.mesCurto(m.mes)} ${G.mi2(G.num(m.valor))}${m.descricao ? ` (${m.descricao})` : ''}`).join(' · ');
-      tr.append(tm);
-      const ta = document.createElement('td'); const del = document.createElement('button'); del.type = 'button'; del.className = 'gs-btn'; del.textContent = 'Excluir';
-      let armado = false;
-      del.addEventListener('click', async () => {
-        if (!armado) { armado = true; del.textContent = 'Confirmar exclusão'; return; }
-        del.disabled = true;
-        try { const db = await claude.use('db'); if (!db) throw new Error('sem db'); await db.doc(`data/contratos/${c.id}`).delete(); }
-        catch (e) { del.disabled = false; armado = false; del.textContent = 'Não excluído'; }
-      });
-      ta.append(del); tr.append(ta);
-      return tr;
-    }));
-  });
-})();
-</script>
-
-<script>
-window.GSB = (function () {
-  const semAcento = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const dataBr = (d) => (d && d.length >= 10) ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '';
-  function texto(r) {
-    const v = Number(r.valor) || 0;
-    return semAcento([r.empresa, r.linha, r.fornecedor, r.documento, r.historico, r.data, dataBr(r.data), dataBr(r.data).slice(3), nf2.format(v), String(v), String(v).replace('.', ',')].join(' | '));
-  }
-  function filtrar(pagamentos, busca, emp) {
-    const termos = semAcento(busca).split(/\s+/).filter(Boolean);
-    return (pagamentos || []).filter((r) => {
-      if (emp && r.empresa !== emp) return false;
-      if (!termos.length) return true;
-      const t = texto(r);
-      return termos.every((x) => t.includes(x));
-    }).map((r) => ({ id: r.id, data: r.data, empresa: r.empresa, linha: r.linha, fornecedor: r.fornecedor, documento: r.documento, historico: r.historico, valor: Number(r.valor) || 0 }));
-  }
-  function agrupar(rows, campo, limite) {
-    const m = new Map();
-    (rows || []).forEach((r) => { const k = r[campo] || '—'; const a = m.get(k) || { nome: k, qtd: 0, valor: 0 }; a.qtd += 1; a.valor += Number(r.valor) || 0; m.set(k, a); });
-    const out = Array.from(m.values()).map((a) => ({ nome: a.nome, qtd: a.qtd, valor: Math.round(a.valor * 100) / 100 })).sort((a, b) => b.valor - a.valor);
-    return limite ? out.slice(0, limite) : out;
-  }
-  return { nf2, dataBr, filtrar, agrupar };
-})();
-
-window.GSB2 = (function () {
-  const sa = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-  const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const dataBr = (d) => (d && d.length >= 10) ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '';
-  const CAMPOS = ['b_fornecedor', 'b_linha', 'b_valor', 'b_de', 'b_ate', 'b_empresa'];
-  function filtrar(pagamentos, p) {
-    const forn = sa(p.b_fornecedor), linha = p.b_linha || '', emp = p.b_empresa || '', de = p.b_de || '', ate = p.b_ate || '';
-    const val = sa(p.b_valor).replace(/r\$/g, '').replace(/\s/g, '');
-    return (pagamentos || []).filter((r) => {
-      if (emp && r.empresa !== emp) return false;
-      if (linha && r.linha !== linha) return false;
-      if (de && r.data < de) return false;
-      if (ate && r.data > ate) return false;
-      if (forn && !sa(r.fornecedor).includes(forn)) return false;
-      if (val) {
-        const v = Number(r.valor) || 0;
-        const alvo = [nf2.format(v), nf2.format(v).replace(/\./g, ''), String(v), String(v).replace('.', ',')];
-        if (!alvo.some((t) => t.includes(val))) return false;
-      }
-      return true;
-    }).map((r) => ({ id: r.id, empresa: r.empresa, gerencial: r.gerencial, linha: r.linha, documento: r.documento, fornecedor: r.fornecedor, historico: r.historico, data: r.data, valor: Number(r.valor) || 0 }));
-  }
-  return { nf2, dataBr, CAMPOS, filtrar };
-})();
-
-dash.calc('pagamentos_busca', {
-  inputs: ['pagamentos'],
-  title: 'Pagamentos encontrados',
-  description: 'Pagamentos que atendem aos filtros da pesquisa: fornecedor, linha, valor, período e empresa.',
-  fn: (pagamentos) => window.GSB2.filtrar(pagamentos, dash.params())
-});
-dash.calc('busca_resumo', {
-  inputs: ['pagamentos_busca'],
-  title: 'Resumo da pesquisa',
-  description: 'Quantidade, total pago e período (primeiro e último pagamento) dos pagamentos encontrados.',
-  fn: (pagamentos_busca) => {
-    const rows = pagamentos_busca || [];
-    const datas = rows.map((r) => r.data).sort();
-    return [{ qtd: rows.length, valor: Math.round(rows.reduce((s, r) => s + (Number(r.valor) || 0), 0) * 100) / 100, primeiro: datas[0] || '', ultimo: datas[datas.length - 1] || '' }];
-  }
-});
-
-(function () {
-  const G = window.GS, B = window.GSB2;
-  const form = () => document.getElementById('form-busca');
-  let timer = null;
-  const ler = (f) => {
-    const out = {};
-    B.CAMPOS.forEach((k) => {
-      const el = f.elements[k]; if (!el) return;
-      if (el.type === 'date') { out[k] = (el.value && el.validity.valid) ? el.value : ''; } else out[k] = el.value.trim();
-    });
-    return out;
-  };
-  const preencher = () => {
-    const f = form(); if (!f) return; const p = dash.params();
-    B.CAMPOS.forEach((k) => { const el = f.elements[k]; if (el && document.activeElement !== el) el.value = p[k] || ''; });
-  };
-  document.querySelectorAll('#form-busca').forEach((f) => {
-    f.addEventListener('submit', (e) => e.preventDefault());
-    f.addEventListener('input', (e) => {
-      if (e.target && e.target.type === 'date') return;
-      clearTimeout(timer); timer = setTimeout(() => dash.setParams(ler(f)), 300);
-    });
-    f.addEventListener('change', () => { clearTimeout(timer); dash.setParams(ler(f)); });
-    f.querySelectorAll('input[type="date"]').forEach((d) => d.addEventListener('blur', preencher));
-  });
-  document.querySelectorAll('#busca-limpar').forEach((b) => b.addEventListener('click', () => {
-    const vazio = {}; B.CAMPOS.forEach((k) => { vazio[k] = ''; });
-    const f = form(); if (f) B.CAMPOS.forEach((k) => { if (f.elements[k]) f.elements[k].value = ''; });
-    dash.setParams(vazio);
-  }));
-  preencher();
-  dash.onData(preencher);
-
-  const filtroTopo = () => {
-    const naPesquisa = !!document.querySelector('[data-gs-page]#pesquisa:not([hidden])');
-    document.querySelectorAll('#filtro-empresa').forEach((el) => { el.style.visibility = naPesquisa ? 'hidden' : ''; });
-  };
-  document.querySelectorAll('.gs-tabs button').forEach((b) => b.addEventListener('click', () => setTimeout(filtroTopo, 0)));
-  filtroTopo();
-
-  const resumo = (name, field, fmt) => dash.draw(name, (el) => {
-    const d = dash.data('busca_resumo'); el.classList.toggle('dash-skeleton', d.status === 'loading');
-    if (d.status !== 'ok' || !d.data || !d.data[0]) { el.textContent = d.status === 'error' ? 'Erro ao carregar' : '—'; return; }
-    el.replaceChildren(G.mark('span', 'busca_resumo', field, 0, fmt(d.data[0][field])));
-  });
-  resumo('busca-qtd', 'qtd', (v) => G.nf0.format(v));
-  resumo('busca-total', 'valor', (v) => `R$ ${B.nf2.format(v)}`);
-  dash.draw('busca-periodo', (el) => {
-    const d = dash.data('busca_resumo'); el.classList.toggle('dash-skeleton', d.status === 'loading');
-    if (d.status !== 'ok' || !d.data || !d.data[0] || !d.data[0].primeiro) { el.textContent = '—'; return; }
-    const r = d.data[0];
-    el.replaceChildren(G.mark('span', 'busca_resumo', 'primeiro', 0, B.dataBr(r.primeiro)), document.createTextNode(' a '), G.mark('span', 'busca_resumo', 'ultimo', 0, B.dataBr(r.ultimo)));
-  });
-
-  const vazio = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.textContent = t; td.style.color = 'var(--color-fg-muted)'; tr.append(td); return tr; };
-  dash.draw('busca-linhas', (el) => {
-    const d = dash.data('pagamentos_busca');
-    if (d.status !== 'ok' || !d.data) { el.replaceChildren(vazio(d.status === 'error' ? 'Não foi possível carregar os pagamentos.' : 'Carregando…')); return; }
-    if (!d.data.length) { el.replaceChildren(vazio('Nenhum pagamento encontrado com esses filtros.')); return; }
-    const frag = document.createDocumentFragment();
-    d.data.forEach((r) => {
-      const tr = document.createElement('tr'); tr.dataset.key = G.enc(r.id);
-      const cel = (t, larga) => { const td = document.createElement('td'); td.textContent = t; if (larga) { td.className = 'gs-wrap'; } return td; };
-      tr.append(cel(r.empresa), cel(r.gerencial, true), cel(r.documento), cel(r.fornecedor, true), cel(r.historico, true), cel(B.dataBr(r.data)), cel(B.nf2.format(r.valor)));
-      frag.append(tr);
-    });
-    el.replaceChildren(frag);
-  });
-  dash.draw('busca-rodape', (el) => {
-    const d = dash.data('busca_resumo');
-    if (d.status !== 'ok' || !d.data || !d.data[0] || !d.data[0].qtd) { el.replaceChildren(); return; }
-    const tr = document.createElement('tr');
-    const t0 = document.createElement('td'); t0.colSpan = 6; t0.textContent = 'Total';
-    const t1 = document.createElement('td'); t1.append(G.mark('span', 'busca_resumo', 'valor', 0, `R$ ${B.nf2.format(d.data[0].valor)}`));
-    tr.append(t0, t1); el.replaceChildren(tr);
-  });
-})();
-</script>
+<script src="gs-core.js"></script>
+<script src="gs-paineis.js"></script>
+<script src="gs-busca.js"></script>

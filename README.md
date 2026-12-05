@@ -10,11 +10,12 @@ Este repositório guarda uma cópia versionada do que alimenta o painel, para hi
 
 | Pasta | O que tem |
 |---|---|
-| `dashboard/index.html` | Código da página do painel (abas, indicadores, tabelas, curvas, cadastro de contratos e pesquisa de pagamentos). Roda dentro do Claude, que fornece os dados e o banco de dados dos contratos. |
+| `dashboard/` | Código do painel: `index.html` (layout e estilos) e os scripts `gs-core.js` (cálculos), `gs-paineis.js` (abas, gráficos, BID e contratos) e `gs-busca.js` (pesquisa de pagamentos e realocação de sublinhas). Roda dentro do Claude, que fornece os dados e o banco de dados. |
 | `dados/orcado_total.csv` | Orçado total por empresa, grupo e linha. |
 | `dados/orcado_mensal.csv` | Orçado mês a mês por empresa, grupo e linha. |
 | `dados/incorrido.csv` | Incorrido por empresa, grupo, linha e mês. |
-| `dados/pagamentos.json` | Lista de pagamentos usada na aba de pesquisa. |
+| `dados/pagamentos.json` | Lista de pagamentos usada na aba de pesquisa, com a sublinha sugerida para Equipamentos AT. |
+| `dados/bid.csv` | BID (orçamento inicial, com Difal) por empresa e linha: Lote 4 = GS I, Lote 6 = GS II, Lote 14 = GS III. |
 | `scripts/` | Scripts Python que geram os arquivos de `dados/` a partir das planilhas do P&C. |
 | `assets/gste_logo.png` | Logo usada no topo do painel. |
 | `planilhas/` | Onde colocar as planilhas do P&C para rodar os scripts. Os arquivos `.xlsx` não vão para o repositório. |
@@ -34,6 +35,8 @@ Na GS I e na GS II, TAF Equipamento corresponde à linha "Fauke TAF" da planilha
 - **Incorrido de engenharia do proprietário:** meses já realizados da aba CAPEX de cada linha, porque a movimentação não separa os pagamentos por fornecedor.
 - **Contratos novos:** cadastrados no próprio painel; somam ao orçado total e os marcos de pagamento entram na curva mensal. Ficam no banco de dados do painel no Claude, não neste repositório.
 - **Saldo a pagar** = orçado total (com contratos novos) − incorrido.
+- **Saldo vs BID** = BID − orçado atual. No BID, Serviços = Projeto Básico e Executivo + Estudos Elétricos; Reator e transformador = Reator.
+- **Sublinhas de Equipamentos AT** (pesquisa): sugeridas pelo histórico, fornecedor e contrato de cada pagamento (`scripts/classificar_sublinhas.py`). Realocações feitas no painel ficam no banco de dados do painel.
 
 ## Atualização mensal
 
@@ -44,7 +47,10 @@ Na GS I e na GS II, TAF Equipamento corresponde à linha "Fauke TAF" da planilha
    pip install openpyxl
    ULTIMO_MES=2026-11 python scripts/extrair_orcado_incorrido.py planilhas dados
    python scripts/extrair_pagamentos.py planilhas dados
+   python scripts/classificar_sublinhas.py dados
    ```
+
+   O BID muda só se houver nova versão: `python scripts/extrair_bid.py planilhas/BID_-_Capex_SE.xlsx dados`.
 
 3. Faça commit dos arquivos de `dados/` e envie os novos arquivos para o painel no Claude.
 
