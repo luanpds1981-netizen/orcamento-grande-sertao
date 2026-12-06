@@ -10,10 +10,10 @@ window.GS = (function () {
   const ICONES = {
     'Equipamentos AT': '<path d="M12 2.5L7.5 21.5M12 2.5l4.5 19M8.8 9h6.4M7.6 14.5h8.8M6.3 20h11.4M9 9l6.2 5.5M15 9l-6.2 5.5M5 6.5h14"/>',
     'SPCS e Telecom': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4M6.5 11l2.5-2.5 3 3.5 2.5-4 3 3"/>',
-    'Materiais': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21"/>',
-    'Reator e transformador': '<circle cx="12" cy="8.5" r="5"/><circle cx="12" cy="15.5" r="5"/>',
+    'Materiais': '<path d="M3 13h8v8H3zM13 13h8v8h-8zM8 3h8v8H8zM6 13v3M16 13v3M11 3v3"/>',
+    'Reator e transformador': '<rect x="6" y="9.5" width="12" height="10.5" rx="1.5"/><path d="M9 9.5V5.5M12 9.5V4M15 9.5V5.5M8 5.5h2M11 4h2M14 5.5h2M3.5 11.5v6.5M20.5 11.5v6.5M3.5 13.5H6M3.5 16H6M18 13.5h2.5M18 16h2.5M8.5 20v1.5M15.5 20v1.5"/>',
     'Compensador síncrono': '<circle cx="12" cy="12" r="9"/><path d="M6.5 12c1.4-3.2 3.6-3.2 5.5 0s4.1 3.2 5.5 0"/>',
-    'Serviços': '<path d="M4 20l1-4L16.5 4.5l3 3L8 19l-4 1zM14 7l3 3"/><path d="M13 20h7"/>',
+    'Serviços': '<path d="M12 1v1.5"/><circle cx="12" cy="6" r="3.3"/><path d="M8.7 6v6M15.3 6v2.8a1.6 1.6 0 1 1-1.6 1.6"/><path d="M2.5 14.5h3v7h-3zM5.5 15.5l3-1.2h4a1.4 1.4 0 0 1 0 2.8h-3M5.5 20h4l5.5-2 4.2-2.2a1.3 1.3 0 0 0-1.2-2.4l-4.3 1.9"/>',
     'Lmeng - GD': '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 12.5l2 2 4-4"/>',
     'Lmeng - SE': '<path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M13 3l5 5v2M13 3v5h5"/><circle cx="16" cy="16" r="3"/><path d="M18.2 18.2L21 21"/>',
     'Fauke': '<path d="M3 18h18M5 18v-2.5a7 7 0 0 1 14 0V18M10 9V5.5h4V9"/>',
