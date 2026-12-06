@@ -31,9 +31,9 @@
 </head>
 <body>
 <div class="local-barra">
-  <span>Contratos novos e realocações ficam salvos neste navegador.</span>
-  <button type="button" id="local-exportar">Exportar contratos e realocações</button>
-  <button type="button" id="local-importar">Importar</button>
+  <span>As atualizações (contratos, reduções, pagamentos importados) e as realocações ficam salvas neste navegador.</span>
+  <button type="button" id="local-exportar">Fazer backup das atualizações</button>
+  <button type="button" id="local-importar">Restaurar backup</button>
   <input type="file" id="local-arquivo" accept="application/json" hidden>
 </div>
 <div id="dash-root"></div>
@@ -47,7 +47,7 @@
     html = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<meta[^>]*>/gi, '')
                .replace(/src="\/_blob\/[0-9a-f]+"/g, 'src="assets/gste_logo.png"');
     raiz.innerHTML = html;
-    for (const f of ['gs-core.js', 'gs-paineis.js', 'gs-busca.js']) {
+    for (const f of ['gs-core.js', 'gs-paineis.js', 'gs-busca.js', 'gs-atualizacoes.js']) {
       await new Promise((ok, falha) => { const s = document.createElement('script'); s.src = 'dashboard/' + f; s.onload = ok; s.onerror = () => falha(new Error(f)); document.body.append(s); });
     }
   } catch (e) {

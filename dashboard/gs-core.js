@@ -56,30 +56,46 @@ window.GS = (function () {
     if (where === 0) s.dataset.row = '0'; else if (where) s.dataset.where = where;
     s.textContent = text; return s;
   }
-  function linhas(grupo, emp, orcado_total, incorrido, contratos) {
+  function linhas(grupo, emp, orcado_total, incorrido, contratos, reducoes) {
     const ok = (r) => r.grupo === grupo && (!emp || r.empresa === emp);
+    const okA = (c) => grupoContrato(c) === grupo && (!emp || c.empresa === emp);
     const acc = {};
-    const get = (l) => (acc[l] = acc[l] || { linha: l, orcado_pc: 0, contratos: 0, incorrido: 0 });
+    const get = (l) => (acc[l] = acc[l] || { linha: l, orcado_pc: 0, contratos: 0, reducoes: 0, incorrido: 0 });
     orcado_total.filter(ok).forEach((r) => { get(r.linha).orcado_pc += num(r.valor); });
     incorrido.filter(ok).forEach((r) => { get(r.linha).incorrido += num(r.valor); });
-    (contratos || []).filter((c) => grupoContrato(c) === grupo && (!emp || c.empresa === emp)).forEach((c) => { get(c.linha).contratos += num(c.valor); });
+    (contratos || []).filter(okA).forEach((c) => { get(c.linha).contratos += num(c.valor); });
+    (reducoes || []).filter(okA).forEach((c) => { get(c.linha).reducoes += num(c.valor); });
     return LINHAS[grupo].filter((l) => acc[l]).map((l) => {
-      const a = acc[l]; const orcado = a.orcado_pc + a.contratos;
-      return { linha: l, orcado_pc: r2(a.orcado_pc), contratos: r2(a.contratos), orcado: r2(orcado), incorrido: r2(a.incorrido), saldo: r2(orcado - a.incorrido), pct: orcado ? Math.round(a.incorrido / orcado * 1000) / 10 : 0 };
+      const a = acc[l]; const ajustes = a.contratos - a.reducoes; const orcado = a.orcado_pc + ajustes;
+      return { linha: l, orcado_pc: r2(a.orcado_pc), contratos: r2(a.contratos), reducoes: r2(a.reducoes), ajustes: r2(ajustes), orcado: r2(orcado), incorrido: r2(a.incorrido), saldo: r2(orcado - a.incorrido), pct: orcado ? Math.round(a.incorrido / orcado * 1000) / 10 : 0 };
     });
   }
+  // Distribui cada redução pelos meses de orçado da mesma empresa e linha, a partir do mês informado, na proporção do orçado de cada mês.
+  function reducoesMensais(reducoes, orcado_mensal) {
+    const out = [];
+    (reducoes || []).forEach((red) => {
+      const v = num(red.valor); if (!(v > 0)) return;
+      const ini = red.mes_inicio || '';
+      const base = (orcado_mensal || []).filter((r) => r.empresa === red.empresa && r.linha === red.linha && r.mes >= ini && num(r.valor) > 0);
+      const tot = base.reduce((s, r) => s + num(r.valor), 0);
+      const grupo = red.grupo || grupoDe(red.linha);
+      if (!tot) { out.push({ empresa: red.empresa, grupo, linha: red.linha, mes: ini, valor: -v }); return; }
+      base.forEach((r) => out.push({ empresa: red.empresa, grupo, linha: red.linha, mes: r.mes, valor: -v * num(r.valor) / tot }));
+    });
+    return out;
+  }
   function totais(linhasRows, incorrido, grupo) {
-    const t = { orcado_pc: 0, contratos: 0, orcado: 0, incorrido: 0, saldo: 0 };
+    const t = { orcado_pc: 0, contratos: 0, reducoes: 0, ajustes: 0, orcado: 0, incorrido: 0, saldo: 0 };
     (linhasRows || []).forEach((r) => { Object.keys(t).forEach((k) => { t[k] += num(r[k]); }); });
     Object.keys(t).forEach((k) => { t[k] = r2(t[k]); });
     t.pct = t.orcado ? Math.round(t.incorrido / t.orcado * 1000) / 10 : 0;
     t.ultimo_mes = (incorrido || []).filter((r) => r.grupo === grupo).reduce((m, r) => (r.mes > m ? r.mes : m), '');
     return [t];
   }
-  function curva(grupo, emp, orcado_mensal, incorrido, contratos) {
+  function curva(grupo, emp, orcado_mensal, incorrido, contratos, reducoes) {
     const ok = (r) => r.grupo === grupo && (!emp || r.empresa === emp);
     const o = {}, i = {};
-    orcado_mensal.filter(ok).forEach((r) => { o[r.mes] = (o[r.mes] || 0) + num(r.valor); });
+    orcado_mensal.concat(reducoesMensais(reducoes, orcado_mensal)).filter(ok).forEach((r) => { o[r.mes] = (o[r.mes] || 0) + num(r.valor); });
     (contratos || []).filter((c) => grupoContrato(c) === grupo && (!emp || c.empresa === emp)).forEach((c) => marcosDe(c).forEach((m) => { if (m && m.mes) o[m.mes] = (o[m.mes] || 0) + num(m.valor); }));
     incorrido.filter(ok).forEach((r) => { i[r.mes] = (i[r.mes] || 0) + num(r.valor); });
     const ultimo = incorrido.filter((r) => r.grupo === grupo).reduce((m, r) => (r.mes > m ? r.mes : m), '');
@@ -109,20 +125,20 @@ window.GS = (function () {
     t.lotes = emp ? `${LOTES[emp]} (${emp})` : 'Lotes 4, 6 e 14';
     return [t];
   }
-  return { EQ, EP, LINHAS, SUBLINHAS_AT, LOTES, grupoDe, icone, num, r2, mi1, mi2, reais, pct, nf0, nf2, mesCurto, mesLongo, enc, marcosDe, grupoContrato, mark, linhas, totais, curva, comparaBid, totalBid };
+  return { EQ, EP, LINHAS, SUBLINHAS_AT, LOTES, grupoDe, icone, reducoesMensais, num, r2, mi1, mi2, reais, pct, nf0, nf2, mesCurto, mesLongo, enc, marcosDe, grupoContrato, mark, linhas, totais, curva, comparaBid, totalBid };
 })();
 
 dash.calc('linhas_eq', {
-  inputs: ['orcado_total', 'incorrido', 'contratos'],
+  inputs: ['orcado_total', 'incorrido', 'contratos', 'reducoes'],
   title: 'Equipamentos e serviços por linha',
-  description: 'Orçado do P&C mais contratos novos, incorrido e saldo a pagar de cada linha de equipamentos e serviços, para a empresa escolhida (ou as três somadas).',
-  fn: (orcado_total, incorrido, contratos) => window.GS.linhas('Equipamentos e serviços', dash.params().empresa || '', orcado_total, incorrido, contratos)
+  description: 'Orçado do P&C mais contratos novos e menos reduções, incorrido e saldo a pagar de cada linha de equipamentos e serviços, para a empresa escolhida (ou as três somadas).',
+  fn: (orcado_total, incorrido, contratos, reducoes) => window.GS.linhas('Equipamentos e serviços', dash.params().empresa || '', orcado_total, incorrido, contratos, reducoes)
 });
 dash.calc('linhas_ep', {
-  inputs: ['orcado_total', 'incorrido', 'contratos'],
+  inputs: ['orcado_total', 'incorrido', 'contratos', 'reducoes'],
   title: 'Engenharia do proprietário por linha',
-  description: 'Orçado do P&C mais contratos novos, incorrido e saldo a pagar de cada linha de engenharia do proprietário, para a empresa escolhida (ou as três somadas).',
-  fn: (orcado_total, incorrido, contratos) => window.GS.linhas('Engenharia do proprietário', dash.params().empresa || '', orcado_total, incorrido, contratos)
+  description: 'Orçado do P&C mais contratos novos e menos reduções, incorrido e saldo a pagar de cada linha de engenharia do proprietário, para a empresa escolhida (ou as três somadas).',
+  fn: (orcado_total, incorrido, contratos, reducoes) => window.GS.linhas('Engenharia do proprietário', dash.params().empresa || '', orcado_total, incorrido, contratos, reducoes)
 });
 dash.calc('kpis_eq', {
   inputs: ['linhas_eq', 'incorrido'],
@@ -137,16 +153,16 @@ dash.calc('kpis_ep', {
   fn: (linhas_ep, incorrido) => window.GS.totais(linhas_ep, incorrido, 'Engenharia do proprietário')
 });
 dash.calc('curva_eq', {
-  inputs: ['orcado_mensal', 'incorrido', 'contratos'],
+  inputs: ['orcado_mensal', 'incorrido', 'contratos', 'reducoes'],
   title: 'Curva mensal de equipamentos e serviços',
-  description: 'Orçado mês a mês do P&C mais os marcos dos contratos novos, e incorrido por mês, com os acumulados.',
-  fn: (orcado_mensal, incorrido, contratos) => window.GS.curva('Equipamentos e serviços', dash.params().empresa || '', orcado_mensal, incorrido, contratos)
+  description: 'Orçado mês a mês do P&C mais os marcos dos contratos novos e menos as reduções, e incorrido por mês, com os acumulados.',
+  fn: (orcado_mensal, incorrido, contratos, reducoes) => window.GS.curva('Equipamentos e serviços', dash.params().empresa || '', orcado_mensal, incorrido, contratos, reducoes)
 });
 dash.calc('curva_ep', {
-  inputs: ['orcado_mensal', 'incorrido', 'contratos'],
+  inputs: ['orcado_mensal', 'incorrido', 'contratos', 'reducoes'],
   title: 'Curva mensal de engenharia do proprietário',
-  description: 'Orçado mês a mês do P&C mais os marcos dos contratos novos, e incorrido por mês, com os acumulados.',
-  fn: (orcado_mensal, incorrido, contratos) => window.GS.curva('Engenharia do proprietário', dash.params().empresa || '', orcado_mensal, incorrido, contratos)
+  description: 'Orçado mês a mês do P&C mais os marcos dos contratos novos e menos as reduções, e incorrido por mês, com os acumulados.',
+  fn: (orcado_mensal, incorrido, contratos, reducoes) => window.GS.curva('Engenharia do proprietário', dash.params().empresa || '', orcado_mensal, incorrido, contratos, reducoes)
 });
 dash.calc('bid_eq', {
   inputs: ['bid', 'linhas_eq'],

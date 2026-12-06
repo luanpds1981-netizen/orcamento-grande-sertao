@@ -8,8 +8,11 @@
     incorrido: { arquivo: 'dados/incorrido.csv', tipo: 'csv' },
     pagamentos: { arquivo: 'dados/pagamentos.json', tipo: 'json' },
     bid: { arquivo: 'dados/bid.csv', tipo: 'csv' },
+    orcado_sublinhas: { arquivo: 'dados/orcado_mensal_sublinhas.csv', tipo: 'csv' },
     contratos: { colecao: 'data/gs/contratos' },
-    realocacoes: { colecao: 'data/gs/realocacoes' }
+    realocacoes: { colecao: 'data/gs/realocacoes' },
+    reducoes: { colecao: 'data/gs/reducoes' },
+    importacoes: { colecao: 'data/gs/importacoes' }
   };
   const PARAMS_PADRAO = { empresa: '', b_fornecedor: '', b_linha: '', b_sublinha: '', b_valor: '', b_de: '', b_ate: '', b_empresa: '' };
   const CHAVE = 'gs-painel:';
@@ -69,10 +72,37 @@
   }
   Object.keys(FONTES).forEach(carregar);
 
-  function dadoFonte(id) {
+  function dadoBruto(id) {
     const f = FONTES[id];
     if (f.colecao) { const o = lerColecao(f.colecao); return { status: 'ok', data: Object.entries(o).map(([k, v]) => Object.assign({ id: k }, v)) }; }
     return brutos[id] || { status: 'missing', data: [] };
+  }
+  // pagamentos importados na aba Atualizações que ainda não estão em dados/pagamentos.json
+  function extras() {
+    const base = brutos.pagamentos;
+    if (!base || base.status !== 'ok') return null;
+    const vistos = new Set(base.data.map((r) => r.id));
+    const out = [];
+    Object.values(lerColecao('data/gs/importacoes')).forEach((imp) => (imp.pagamentos || []).forEach((p) => { if (!vistos.has(p.id)) { vistos.add(p.id); out.push(p); } }));
+    return out;
+  }
+  const combinados = {};
+  function dadoFonte(id) {
+    const b = dadoBruto(id);
+    if ((id !== 'pagamentos' && id !== 'incorrido') || b.status !== 'ok') return b;
+    if (combinados[id] && combinados[id].versao === versao) return combinados[id].valor;
+    const ex = extras();
+    let valor = b;
+    if (ex && ex.length) {
+      if (id === 'pagamentos') valor = { status: 'ok', data: ex.map((p) => ({ id: p.id, empresa: p.empresa, gerencial: p.gerencial, linha: p.linha, data: p.data, fornecedor: p.fornecedor, documento: p.documento, historico: p.historico, valor: p.valor, sublinha: p.sublinha || '' })).concat(b.data) };
+      else {
+        const acc = {};
+        ex.filter((p) => p.linha_incorrido).forEach((p) => { const k = [p.empresa, p.grupo, p.linha_incorrido, p.data.slice(0, 7)].join('|'); acc[k] = (acc[k] || 0) + p.valor; });
+        valor = { status: 'ok', data: b.data.concat(Object.entries(acc).map(([k, v]) => { const [empresa, grupo, linha, mes] = k.split('|'); return { empresa, grupo, linha, mes, valor: String(Math.round(v * 100) / 100) }; })) };
+      }
+    } else if (id === 'incorrido' && !ex) valor = { status: brutos.pagamentos ? brutos.pagamentos.status : 'loading', data: [] };
+    combinados[id] = { versao, valor };
+    return valor;
   }
   function data(id) {
     if (FONTES[id]) return dadoFonte(id);

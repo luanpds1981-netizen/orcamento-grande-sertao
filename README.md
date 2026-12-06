@@ -10,7 +10,8 @@ Este repositório guarda uma cópia versionada do que alimenta o painel, para hi
 
 O arquivo `index.html` na raiz abre o painel fora do Claude: ele lê os arquivos de `dados/` e roda os mesmos scripts de `dashboard/` (via `web/painel-local.js`).
 
-- Contratos novos e realocações de sublinha ficam salvos **no navegador** de quem usa. Para levar para outro computador, use os botões **Exportar** e **Importar** no topo da página.
+- Na aba **Atualizações**: cadastro de contratos novos e de reduções de orçamento (com motivo), importação da planilha de pagamentos do mês, exportação do previsto mensal por linha e sublinha (Excel) e o histórico de tudo o que foi lançado.
+- Atualizações e realocações de sublinha ficam salvas **no navegador** de quem usa. Para levar para outro computador, use **Fazer backup das atualizações** e **Restaurar backup** no topo da página.
 - Para testar no computador: `python -m http.server` na pasta do repositório e abra http://localhost:8000 (abrir o arquivo direto com duplo clique não funciona).
 
 ## Conteúdo
@@ -22,6 +23,7 @@ O arquivo `index.html` na raiz abre o painel fora do Claude: ele lê os arquivos
 | `dados/orcado_mensal.csv` | Orçado mês a mês por empresa, grupo e linha. |
 | `dados/incorrido.csv` | Incorrido por empresa, grupo, linha e mês. |
 | `dados/pagamentos.json` | Lista de pagamentos usada na aba de pesquisa, com a sublinha sugerida para Equipamentos AT. |
+| `dados/orcado_mensal_sublinhas.csv` | Orçado mês a mês por empresa, linha e sublinha (aba CAPEX), usado na exportação do previsto. |
 | `dados/bid.csv` | BID (orçamento inicial, com Difal) por empresa e linha: Lote 4 = GS I, Lote 6 = GS II, Lote 14 = GS III. |
 | `scripts/` | Scripts Python que geram os arquivos de `dados/` a partir das planilhas do P&C. |
 | `assets/gste_logo.png` | Logo usada no topo do painel. |
@@ -55,6 +57,7 @@ Na GS I e na GS II, TAF Equipamento corresponde à linha "Fauke TAF" da planilha
    ULTIMO_MES=2026-11 python scripts/extrair_orcado_incorrido.py planilhas dados
    python scripts/extrair_pagamentos.py planilhas dados
    python scripts/classificar_sublinhas.py dados
+   python scripts/extrair_orcado_sublinhas.py planilhas dados
    ```
 
    O BID muda só se houver nova versão: `python scripts/extrair_bid.py planilhas/BID_-_Capex_SE.xlsx dados`.

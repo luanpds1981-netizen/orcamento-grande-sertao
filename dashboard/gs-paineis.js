@@ -36,7 +36,7 @@
       if (field === 'saldo' && v < 0) s.className = 'gs-neg';
       el.replaceChildren(s);
     });
-    kdraw('k-orcado', 'orcado', G.mi1); kdraw('k-contratos', 'contratos', G.mi1); kdraw('k-incorrido', 'incorrido', G.mi1);
+    kdraw('k-orcado', 'orcado', G.mi1); kdraw('k-contratos', 'ajustes', G.mi1); kdraw('k-incorrido', 'incorrido', G.mi1);
     kdraw('k-saldo', 'saldo', G.mi1); kdraw('k-pct', 'pct', G.pct); kdraw('k-mes', 'ultimo_mes', G.mesLongo);
     kdraw('lead-pct', 'pct', G.pct); kdraw('lead-saldo', 'saldo', G.mi1); kdraw('lead-mes', 'ultimo_mes', G.mesLongo);
     dash.draw(`${p}-lead-escopo`, (el) => { const emp = empresa(); el.textContent = emp ? `A ${emp}` : 'O consolidado das três empresas'; });
@@ -53,7 +53,7 @@
       el.replaceChildren(...d.data.map((r) => {
         const tr = document.createElement('tr'); tr.dataset.key = G.enc(r.linha);
         const tn = document.createElement('td'); tn.append(nomeComIcone(r.linha)); tr.append(tn);
-        [G.mi2(r.orcado), r.contratos ? G.mi2(r.contratos) : '—', G.mi2(r.incorrido), G.mi2(r.saldo), G.pct(r.pct)].forEach((c, i) => {
+        [G.mi2(r.orcado), r.ajustes ? G.mi2(r.ajustes) : '—', G.mi2(r.incorrido), G.mi2(r.saldo), G.pct(r.pct)].forEach((c, i) => {
           const td = document.createElement('td'); td.textContent = c; if ((i === 3 && r.saldo < 0) || (i === 4 && r.pct > 100)) td.className = 'gs-neg'; tr.append(td);
         });
         const td = document.createElement('td'); const bar = document.createElement('span'); bar.className = 'gs-bar';
@@ -67,7 +67,7 @@
       if (d.status !== 'ok' || !d.data || !d.data[0]) { el.replaceChildren(); return; }
       const t = d.data[0]; const tr = document.createElement('tr');
       const td0 = document.createElement('td'); td0.textContent = 'Total'; tr.append(td0);
-      [['orcado', `${G.mi2(t.orcado)} mi`], ['contratos', t.contratos ? `${G.mi2(t.contratos)} mi` : '—'], ['incorrido', `${G.mi2(t.incorrido)} mi`], ['saldo', `${G.mi2(t.saldo)} mi`], ['pct', G.pct(t.pct)]].forEach(([f, txt]) => {
+      [['orcado', `${G.mi2(t.orcado)} mi`], ['ajustes', t.ajustes ? `${G.mi2(t.ajustes)} mi` : '—'], ['incorrido', `${G.mi2(t.incorrido)} mi`], ['saldo', `${G.mi2(t.saldo)} mi`], ['pct', G.pct(t.pct)]].forEach(([f, txt]) => {
         const td = document.createElement('td'); td.append(G.mark('span', kpiId, f, 0, txt)); tr.append(td);
       });
       tr.append(document.createElement('td'));
@@ -254,31 +254,4 @@
     update() {}
   });
 
-  dash.draw('contratos-lista', (el) => {
-    const d = dash.data('contratos'); const emp = empresa();
-    if (d.status === 'loading') { el.replaceChildren(linhaVazia(6, 'Carregando…')); return; }
-    if (d.status !== 'ok') { el.replaceChildren(linhaVazia(6, 'Não foi possível carregar os contratos.')); return; }
-    const rows = (d.data || []).filter((c) => !emp || c.empresa === emp);
-    if (!rows.length) { el.replaceChildren(linhaVazia(6, emp ? `Nenhum contrato novo da ${emp}. Preencha o formulário acima para incluir o primeiro.` : 'Nenhum contrato novo cadastrado. Preencha o formulário acima para incluir o primeiro.')); return; }
-    el.replaceChildren(...rows.map((c) => {
-      const tr = document.createElement('tr'); tr.dataset.key = G.enc(c.id);
-      const t0 = document.createElement('td'); t0.textContent = c.fornecedor == null ? '' : String(c.fornecedor); tr.append(t0);
-      const t1 = document.createElement('td'); t1.textContent = c.empresa == null ? '' : String(c.empresa); tr.append(t1);
-      const t2 = document.createElement('td'); t2.append(nomeComIcone(c.linha == null ? '' : String(c.linha))); t2.style.textAlign = 'left'; tr.append(t2);
-      const t3 = document.createElement('td'); t3.textContent = G.mi2(G.num(c.valor)); tr.append(t3);
-      const tm = document.createElement('td'); tm.style.whiteSpace = 'normal'; tm.style.textAlign = 'left';
-      tm.textContent = G.marcosDe(c).map((m) => `${G.mesCurto(m.mes)} ${G.mi2(G.num(m.valor))}${m.descricao ? ` (${m.descricao})` : ''}`).join(' · ');
-      tr.append(tm);
-      const ta = document.createElement('td'); const del = document.createElement('button'); del.type = 'button'; del.className = 'gs-btn'; del.textContent = 'Excluir';
-      let armado = false;
-      del.addEventListener('click', async () => {
-        if (!armado) { armado = true; del.textContent = 'Confirmar exclusão'; return; }
-        del.disabled = true;
-        try { const db = await claude.use('db'); if (!db) throw new Error('sem db'); await db.doc(`data/gs/contratos/${c.id}`).delete(); }
-        catch (e) { del.disabled = false; armado = false; del.textContent = 'Não excluído'; }
-      });
-      ta.append(del); tr.append(ta);
-      return tr;
-    }));
-  });
 })();

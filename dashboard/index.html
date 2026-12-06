@@ -110,6 +110,20 @@
 .gs-xl td{text-align:left}
 .gs-xl td:last-child{text-align:right}
 .gs-xl th:last-child{text-align:right}
+.gs-upgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:var(--cds-gap-lg)}
+.gs-span2{grid-column:1/-1}
+.gs-form textarea{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background-color:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:7px 9px;resize:vertical}
+.gs-form input[type=file]{padding:5px}
+.gs-hist td{text-align:left}
+.gs-hist td.gs-num{text-align:right}
+.gs-hist th{text-align:left}
+.gs-hist td.gs-wrap{white-space:normal;min-width:200px}
+.gs-tipo{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.gs-tipo.c{background:rgba(0,142,154,.14);color:#006c75}
+.gs-tipo.r{background:#fdecea;color:#b3261e}
+.gs-tipo.p{background:#eeeeec;color:#444441}
+.gs-prev{border:1px dashed var(--gs-teal);border-radius:var(--cds-radius);padding:var(--cds-pad-md);margin-top:var(--cds-gap-sm)}
+.gs-prev p{margin:0 0 6px}
 @media print{.gs-tabs,.gs-seg button[aria-pressed="false"]{display:none}}
 </style>
 
@@ -126,7 +140,7 @@
     <div class="gs-tabs" role="tablist" aria-label="Páginas">
       <button type="button" role="tab" data-tab="equipamentos" aria-selected="true">Equipamentos e serviços</button>
       <button type="button" role="tab" data-tab="engenharia" aria-selected="false">Engenharia do proprietário</button>
-      <button type="button" role="tab" data-tab="contratos" aria-selected="false">Contratos novos</button>
+      <button type="button" role="tab" data-tab="contratos" aria-selected="false">Atualizações</button>
       <button type="button" role="tab" data-tab="pesquisa" aria-selected="false">Pesquisar pagamentos</button>
     </div>
     <div class="gs-seg" id="filtro-empresa" role="group" aria-label="Empresa">
@@ -140,7 +154,7 @@
   <section class="gs-page" id="equipamentos" data-gs-page>
     <p class="gs-lead" id="resumo-eq"><span data-draw="eq-lead-escopo">—</span> já incorreu <span data-draw="eq-lead-pct" class="dash-skeleton">—</span> do orçado de equipamentos e serviços até <span data-draw="eq-lead-mes" class="dash-skeleton">—</span>. Restam <span data-draw="eq-lead-saldo" class="dash-skeleton">—</span> a pagar, a maior parte em <span data-draw="eq-lead-linha" class="dash-skeleton">—</span>.</p>
     <div class="gs-kpis" id="indicadores-eq">
-      <div class="gs-kpi" id="kpi-eq-orcado"><p class="gs-kl">Orçado total</p><p class="gs-kv" data-draw="eq-k-orcado">—</p><p class="gs-ks">Inclui <span data-draw="eq-k-contratos">—</span> de contratos novos</p></div>
+      <div class="gs-kpi" id="kpi-eq-orcado"><p class="gs-kl">Orçado total</p><p class="gs-kv" data-draw="eq-k-orcado">—</p><p class="gs-ks">Inclui <span data-draw="eq-k-contratos">—</span> de atualizações</p></div>
       <div class="gs-kpi inc" id="kpi-eq-incorrido"><p class="gs-kl">Incorrido</p><p class="gs-kv" data-draw="eq-k-incorrido">—</p><p class="gs-ks">Pagamentos até <span data-draw="eq-k-mes">—</span></p></div>
       <div class="gs-kpi" id="kpi-eq-saldo"><p class="gs-kl">Saldo a pagar</p><p class="gs-kv" data-draw="eq-k-saldo">—</p><p class="gs-ks">Orçado total menos incorrido</p></div>
       <div class="gs-kpi inc" id="kpi-eq-pct"><p class="gs-kl">% incorrido</p><p class="gs-kv" data-draw="eq-k-pct">—</p><p class="gs-ks">Do orçado total</p></div>
@@ -149,7 +163,7 @@
       <h2>Por linha orçamentária</h2>
       <div class="gs-tw">
         <table class="gs-t" data-source="linhas_eq" data-row-key="linha">
-          <thead><tr><th data-field="linha">Linha</th><th data-field="orcado">Orçado total</th><th data-field="contratos">Contratos novos</th><th data-field="incorrido">Incorrido</th><th data-field="saldo">Saldo a pagar</th><th data-field="pct">% incorrido</th><th aria-label="Progresso"></th></tr></thead>
+          <thead><tr><th data-field="linha">Linha</th><th data-field="orcado">Orçado total</th><th data-field="ajustes">Atualizações</th><th data-field="incorrido">Incorrido</th><th data-field="saldo">Saldo a pagar</th><th data-field="pct">% incorrido</th><th aria-label="Progresso"></th></tr></thead>
           <tbody data-draw="eq-linhas"></tbody>
           <tfoot data-draw="eq-total"></tfoot>
         </table>
@@ -160,7 +174,7 @@
       <div class="gs-head">
         <h2>Orçado x incorrido mês a mês</h2>
       </div>
-      <div class="gs-leg"><span><i class="gs-sw om"></i>Orçado no mês</span><span><i class="gs-sw i"></i>Incorrido no mês</span><span><i class="gs-ln o"></i>Orçado acumulado</span><span><i class="gs-ln"></i>Incorrido acumulado</span></div>
+      <div class="gs-leg"><span><i class="gs-sw om"></i>Orçado no mês (com atualizações)</span><span><i class="gs-sw i"></i>Incorrido no mês</span><span><i class="gs-ln o"></i>Orçado acumulado</span><span><i class="gs-ln"></i>Incorrido acumulado</span></div>
       <div class="gs-chart" data-draw="eq-curva" data-source="curva_eq"></div>
       <details class="gs-meses" id="meses-eq">
         <summary>Ver valores mês a mês</summary>
@@ -197,7 +211,7 @@
   <section class="gs-page" id="engenharia" data-gs-page hidden>
     <p class="gs-lead" id="resumo-ep"><span data-draw="ep-lead-escopo">—</span> já incorreu <span data-draw="ep-lead-pct" class="dash-skeleton">—</span> do orçado de engenharia do proprietário até <span data-draw="ep-lead-mes" class="dash-skeleton">—</span>. Restam <span data-draw="ep-lead-saldo" class="dash-skeleton">—</span> a pagar, a maior parte em <span data-draw="ep-lead-linha" class="dash-skeleton">—</span>.</p>
     <div class="gs-kpis" id="indicadores-ep">
-      <div class="gs-kpi" id="kpi-ep-orcado"><p class="gs-kl">Orçado total</p><p class="gs-kv" data-draw="ep-k-orcado">—</p><p class="gs-ks">Inclui <span data-draw="ep-k-contratos">—</span> de contratos novos</p></div>
+      <div class="gs-kpi" id="kpi-ep-orcado"><p class="gs-kl">Orçado total</p><p class="gs-kv" data-draw="ep-k-orcado">—</p><p class="gs-ks">Inclui <span data-draw="ep-k-contratos">—</span> de atualizações</p></div>
       <div class="gs-kpi inc" id="kpi-ep-incorrido"><p class="gs-kl">Incorrido</p><p class="gs-kv" data-draw="ep-k-incorrido">—</p><p class="gs-ks">Realizado até <span data-draw="ep-k-mes">—</span></p></div>
       <div class="gs-kpi" id="kpi-ep-saldo"><p class="gs-kl">Saldo a pagar</p><p class="gs-kv" data-draw="ep-k-saldo">—</p><p class="gs-ks">Orçado total menos incorrido</p></div>
       <div class="gs-kpi inc" id="kpi-ep-pct"><p class="gs-kl">% incorrido</p><p class="gs-kv" data-draw="ep-k-pct">—</p><p class="gs-ks">Do orçado total</p></div>
@@ -206,7 +220,7 @@
       <h2>Por fornecedor e escopo</h2>
       <div class="gs-tw">
         <table class="gs-t" data-source="linhas_ep" data-row-key="linha">
-          <thead><tr><th data-field="linha">Linha</th><th data-field="orcado">Orçado total</th><th data-field="contratos">Contratos novos</th><th data-field="incorrido">Incorrido</th><th data-field="saldo">Saldo a pagar</th><th data-field="pct">% incorrido</th><th aria-label="Progresso"></th></tr></thead>
+          <thead><tr><th data-field="linha">Linha</th><th data-field="orcado">Orçado total</th><th data-field="ajustes">Atualizações</th><th data-field="incorrido">Incorrido</th><th data-field="saldo">Saldo a pagar</th><th data-field="pct">% incorrido</th><th aria-label="Progresso"></th></tr></thead>
           <tbody data-draw="ep-linhas"></tbody>
           <tfoot data-draw="ep-total"></tfoot>
         </table>
@@ -217,7 +231,7 @@
       <div class="gs-head">
         <h2>Orçado x incorrido mês a mês</h2>
       </div>
-      <div class="gs-leg"><span><i class="gs-sw om"></i>Orçado no mês</span><span><i class="gs-sw i"></i>Incorrido no mês</span><span><i class="gs-ln o"></i>Orçado acumulado</span><span><i class="gs-ln"></i>Incorrido acumulado</span></div>
+      <div class="gs-leg"><span><i class="gs-sw om"></i>Orçado no mês (com atualizações)</span><span><i class="gs-sw i"></i>Incorrido no mês</span><span><i class="gs-ln o"></i>Orçado acumulado</span><span><i class="gs-ln"></i>Incorrido acumulado</span></div>
       <div class="gs-chart" data-draw="ep-curva" data-source="curva_ep"></div>
       <details class="gs-meses" id="meses-ep">
         <summary>Ver valores mês a mês</summary>
@@ -233,9 +247,10 @@
   </section>
 
   <section class="gs-page" id="contratos" data-gs-page hidden>
+    <div class="gs-upgrid">
     <div class="gs-card" id="contratos-novos">
-      <h2>Contratos novos</h2>
-      <p class="gs-note">Cada contrato soma ao orçado total da empresa e da linha escolhidas, e os marcos de pagamento entram na curva mensal do orçado. Só quem pode editar o painel cadastra ou exclui contratos.</p>
+      <h2>Contrato novo</h2>
+      <p class="gs-note">Soma ao orçado total da empresa e da linha escolhidas, e os marcos de pagamento entram na curva mensal do orçado.</p>
       <form class="gs-form" id="form-contrato" autocomplete="off">
         <label>Fornecedor / objeto<input name="fornecedor" type="text" placeholder="Montagem eletromecânica — Empresa X"></label>
         <label>Empresa<select name="empresa" class="dash-select"><option>GS I</option><option>GS II</option><option>GS III</option></select></label>
@@ -249,12 +264,54 @@
         <legend>Marcos de pagamento (descrição, mês previsto e valor em R$)</legend>
         <div data-draw="marcos"></div>
       </fieldset>
-      <div class="gs-tw" style="margin-top:var(--cds-gap-lg)">
-        <table class="gs-t" data-source="contratos" data-row-key="id">
-          <thead><tr><th data-field="fornecedor">Contrato</th><th data-field="empresa">Empresa</th><th data-field="linha">Linha</th><th data-field="valor">Valor</th><th>Marcos</th><th aria-label="Ações"></th></tr></thead>
-          <tbody data-draw="contratos-lista"></tbody>
+    </div>
+    <div class="gs-card" id="reducao-orcamento">
+      <h2>Redução de orçamento</h2>
+      <p class="gs-note">Tira o valor do orçado total da linha. Na curva mensal, a redução é distribuída pelos meses de orçado a partir do mês informado, na proporção do orçado de cada mês.</p>
+      <form class="gs-form" id="form-reducao" autocomplete="off">
+        <label>Empresa<select name="empresa" class="dash-select"><option>GS I</option><option>GS II</option><option>GS III</option></select></label>
+        <label>Linha a reduzir<select name="linha" class="dash-select">
+          <optgroup label="Equipamentos e serviços"><option>Equipamentos AT</option><option>SPCS e Telecom</option><option>Materiais</option><option>Reator e transformador</option><option>Compensador síncrono</option><option>Serviços</option></optgroup>
+          <optgroup label="Engenharia do proprietário"><option>Lmeng - GD</option><option>Lmeng - SE</option><option>Fauke</option><option>TAF Equipamento</option><option>TAF Equip (dez/2026)</option><option>Comissionamento</option></optgroup>
+        </select></label>
+        <label>Valor da redução (R$)<input name="valor" type="number" step="0.01" min="0" placeholder="500000"></label>
+        <label>A partir de<input name="mes_inicio" type="month"></label>
+        <label class="gs-span2">Motivo<textarea name="motivo" rows="2" placeholder="Escopo retirado do contrato, renegociação, saldo não utilizado…"></textarea></label>
+      </form>
+      <div class="gs-acts"><button type="button" class="gs-btn gs-btn-p" id="reducao-salvar">Salvar redução</button><p class="gs-msg" data-draw="reducao-msg"></p></div>
+    </div>
+    </div>
+
+    <div class="gs-card" id="importar-pagamentos">
+      <h2>Importar pagamentos do mês</h2>
+      <p class="gs-note">Envie a planilha de pagamentos (Excel com as colunas Gerencial, Nº Docto, Fornecedor, Histórico, Data Pagto e Valor Pago, como a aba Movimentação Financeira). Pagamentos já existentes são ignorados; os novos entram no incorrido, na pesquisa e no histórico.</p>
+      <form class="gs-form" id="form-importar" autocomplete="off">
+        <label>Empresa da planilha<select name="empresa" class="dash-select"><option>GS I</option><option>GS II</option><option>GS III</option></select></label>
+        <label class="gs-span2">Planilha (.xlsx)<input name="arquivo" type="file" accept=".xlsx,.xlsm,.xls"></label>
+      </form>
+      <div data-draw="importar-previa"></div>
+    </div>
+
+    <div class="gs-card" id="exportar-previsto">
+      <h2>Exportar pagamentos previstos</h2>
+      <p class="gs-note">Gera uma planilha Excel com o orçado mês a mês por linha e sublinha (planilha do P&amp;C), já com os contratos novos e as reduções cadastrados aqui.</p>
+      <form class="gs-form" id="form-exportar" autocomplete="off">
+        <label>Empresa<select name="empresa" class="dash-select"><option value="">Todas</option><option>GS I</option><option>GS II</option><option>GS III</option></select></label>
+        <label>Grupo<select name="grupo" class="dash-select"><option value="">Todos</option><option>Equipamentos e serviços</option><option>Engenharia do proprietário</option></select></label>
+        <label>A partir de<input name="mes_inicio" type="month"></label>
+      </form>
+      <div class="gs-acts"><button type="button" class="gs-btn gs-btn-p" id="exportar-baixar">Baixar planilha</button><p class="gs-msg" data-draw="exportar-msg"></p></div>
+    </div>
+
+    <div class="gs-card" id="historico">
+      <h2>Histórico de atualizações</h2>
+      <div class="gs-tw gs-tw-tall">
+        <table class="gs-t gs-hist">
+          <thead><tr><th>Data</th><th>Tipo</th><th>Empresa</th><th>Linha</th><th>Descrição</th><th>Valor (R$)</th><th aria-label="Ações"></th></tr></thead>
+          <tbody data-draw="historico-lista"></tbody>
         </table>
       </div>
+      <p class="gs-note">Excluir um item desfaz o efeito dele no painel (orçado, curva ou incorrido).</p>
     </div>
   </section>
 
@@ -309,7 +366,7 @@
       <li>Engenharia do proprietário: só Lmeng - GD, Lmeng - SE, Fauke, TAF Equipamento, TAF Equip (dez/2026) e Comissionamento sem atualização.</li>
       <li>Compensador síncrono existe só na GS II e aparece como linha própria.</li>
       <li>Incorrido de equipamentos e serviços: pagamentos da aba de movimentação financeira, somados por mês de pagamento. Incorrido de engenharia do proprietário: meses já realizados da aba CAPEX de cada linha, porque a movimentação não separa por fornecedor.</li>
-      <li>Saldo a pagar = orçado total (com contratos novos) menos incorrido.</li>
+      <li>Saldo a pagar = orçado total (com contratos novos e reduções) menos incorrido.</li>
       <li>BID: planilha BID - Capex SE (Lote 4 = GS I, Lote 6 = GS II, Lote 14 = GS III), valores com Difal.</li>
     </ul>
   </details>
@@ -318,3 +375,4 @@
 <script src="gs-core.js"></script>
 <script src="gs-paineis.js"></script>
 <script src="gs-busca.js"></script>
+<script src="gs-atualizacoes.js"></script>
