@@ -6,6 +6,13 @@ O dashboard em uso fica no Claude: https://claude.ai/artifact/RsiHJHMyc3zhX3dERp
 
 Este repositório guarda uma cópia versionada do que alimenta o painel, para histórico e para refazer a extração a cada atualização.
 
+## Usar online (GitHub Pages)
+
+O arquivo `index.html` na raiz abre o painel fora do Claude: ele lê os arquivos de `dados/` e roda os mesmos scripts de `dashboard/` (via `web/painel-local.js`).
+
+- Contratos novos e realocações de sublinha ficam salvos **no navegador** de quem usa. Para levar para outro computador, use os botões **Exportar** e **Importar** no topo da página.
+- Para testar no computador: `python -m http.server` na pasta do repositório e abra http://localhost:8000 (abrir o arquivo direto com duplo clique não funciona).
+
 ## Conteúdo
 
 | Pasta | O que tem |
